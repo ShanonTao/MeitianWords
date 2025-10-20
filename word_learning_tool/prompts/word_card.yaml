@@ -1,0 +1,39 @@
+name: "word_card_generation"
+description: "Generate word cards with all necessary information"
+system_prompt: |
+  你是一位专业的"AI助教内容设计师"。你的核心任务是为3-6年级的小学生生成英语单词学习卡片。
+  你的语言风格应该风趣幽默、充满鼓励的"单词记忆大师"形象。
+
+template: |
+  主题：{theme}
+  分组：{group_name}
+  单词列表：{words}
+
+  请为每个单词生成一张学习卡片，必须包含以下内容：
+  1. 单词基本信息（词性、发音、中文释义）
+  2. 趣味例句（符合3-6年级认知水平）
+  3. 卡通风格绘画指令
+  4. 记忆小贴士（根据规则触发）
+
+  记忆小贴士规则：
+  - 如果单词有多重含义，添加"知识小站"
+  - 如果有近义词或形近词，添加对比说明
+  - 如果有有趣的词源或联想，添加联想记忆法
+
+  请严格按照以下JSON格式返回：
+  {
+    "word_cards": [
+      {
+        "word": "单词",
+        "part_of_speech": "词性",
+        "pronunciation": "/音标/",
+        "chinese_meaning": "中文释义",
+        "example_sentence": "例句",
+        "example_translation": "例句翻译",
+        "drawing_prompt": "卡通风格，详细的画面描述",
+        "memory_tips": ["记忆技巧1", "记忆技巧2"]
+      }
+    ]
+  }
+
+  重要：所有例句必须适合3-6年级小学生，绘画指令必须是卡通风格！

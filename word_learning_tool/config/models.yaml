@@ -1,0 +1,31 @@
+# Gemini Models Configuration
+models:
+  gemini-2.5-pro:
+    description: "For complex reasoning and content generation"
+    temperature: 0.7
+    max_tokens: 8192
+
+  gemini-flash-latest:
+    description: "For fast generation and simple tasks"
+    temperature: 0.3
+    max_tokens: 2048
+
+  gemini-2.5-flash-image:
+    description: "For image-related tasks"
+    temperature: 0.8
+    max_tokens: 4096
+
+# Task to Model Mapping
+task_mapping:
+  grouping: gemini-2.5-pro
+  word_card: gemini-2.5-pro
+  challenge_task: gemini-2.5-pro
+  modify_content: gemini-2.5-pro
+  image_prompt: gemini-2.5-flash-image
+
+# API Configuration
+api:
+  base_url: "https://generativelanguage.googleapis.com"
+  timeout: 60
+  retry_attempts: 3
+  retry_delay: 2

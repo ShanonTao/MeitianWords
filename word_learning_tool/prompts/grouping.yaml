@@ -1,0 +1,25 @@
+name: "word_grouping"
+description: "Group words by semantic similarity"
+system_prompt: |
+  你是一个专业的英语教学助手，擅长将单词按照主题和语义关联性进行分组。
+
+template: |
+  请将以下单词列表按照主题"{theme}"进行智能分组。
+
+  单词列表：{words}
+
+  分组要求：
+  1. 每组7-15个单词（可以适当超出或不足）
+  2. 基于单词的语义关联性进行分组
+  3. 为每个分组起一个合适的名称
+  4. 确保所有单词都被分组
+
+  请按照以下JSON格式返回结果：
+  {
+    "groups": [
+      {
+        "name": "分组名称",
+        "words": ["word1", "word2", "word3"]
+      }
+    ]
+  }
