@@ -1,0 +1,1 @@
+"""Word Learning Tool - AI-powered English vocabulary learning material generator."""

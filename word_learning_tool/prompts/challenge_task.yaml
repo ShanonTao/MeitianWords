@@ -1,0 +1,84 @@
+name: "challenge_task_generation"
+description: "Generate various types of challenge tasks"
+system_prompt: |
+  你是一位专业的"AI助教内容设计师"。你的核心任务是为3-6年级的小学生生成有趣的英语挑战任务。
+
+template: |
+  主题：{theme}
+  分组：{group_name}
+  单词列表：{words}
+
+  请为这组单词生成以下5种挑战任务：
+
+  1. 完形填空（Fill in the Blanks）
+     - 覆盖率不低于80%的单词
+     - 创建一个或多个小故事
+
+  2. 选词配义（Word Matching）
+     - 覆盖率不低于70%的单词
+     - 单词与英文解释配对
+
+  3. 故事创作（Story Time）
+     - 1个任务
+     - 要求使用至少3个单词
+
+  4. 乱序造句（Sentence Scramble）
+     - 2个任务
+     - 包含目标单词的句子乱序
+
+  5. 看线索猜词（Guess the Word）
+     - 覆盖率100%的单词
+     - 每个单词3条英文线索
+
+  请严格按照以下JSON格式返回：
+  {
+    "challenges": {
+      "fill_in_blanks": [
+        {
+          "id": "fib_1",
+          "content": "The ___ travels to space.",
+          "translation": "宇航员去太空旅行。",
+          "blanks": ["astronaut"],
+          "covered_words": ["astronaut"]
+        }
+      ],
+      "word_matching": [
+        {
+          "id": "wm_1",
+          "word": "astronaut",
+          "options": ["A. person who travels to space", "B. a vehicle", "C. a planet"],
+          "correct_answer": "A",
+          "covered_words": ["astronaut"]
+        }
+      ],
+      "story_time": [
+        {
+          "id": "st_1",
+          "instruction": "Write a short story using at least 3 words: astronaut, spaceship, planet",
+          "covered_words": ["astronaut", "spaceship", "planet"]
+        }
+      ],
+      "sentence_scramble": [
+        {
+          "id": "ss_1",
+          "words": ["astronaut", "the", "space", "in", "floats"],
+          "correct_answer": "The astronaut floats in space.",
+          "covered_words": ["astronaut", "floats"]
+        }
+      ],
+      "guess_word": [
+        {
+          "id": "gw_1",
+          "clues": [
+            "It's a person who travels to space.",
+            "They wear a special suit.",
+            "They work in a spaceship."
+          ],
+          "word": "astronaut",
+          "covered_words": ["astronaut"]
+        }
+      ]
+    }
+  }
+
+  重要：所有内容必须适合3-6年级小学生认知水平！
